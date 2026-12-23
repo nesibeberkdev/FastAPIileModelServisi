@@ -1,0 +1,25 @@
+{
+  "health_status": 200,
+  "health_body": {
+    "status": "ok",
+    "model_file": "models/iris_model.joblib",
+    "model_exists": true
+  },
+  "predict_input": {
+    "sepal_length": 5.1,
+    "sepal_width": 3.5,
+    "petal_length": 1.4,
+    "petal_width": 0.2
+  },
+  "predict_status": 200,
+  "predict_body": {
+    "predicted_class_id": 0,
+    "predicted_class": "setosa",
+    "probabilities": {
+      "setosa": 1.0,
+      "versicolor": 0.0,
+      "virginica": 0.0
+    }
+  },
+  "invalid_input_status": 422
+}
