@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /content/fastapi_model_servisi
+plugins: langsmith-0.17.0, platformdirs-4.15.1, anyio-4.16.0, typeguard-4.7.0
+collecting ... collected 3 items
+
+tests/test_api.py::test_health_endpoint PASSED                           [ 33%]
+tests/test_api.py::test_predict_valid_payload PASSED                     [ 66%]
+tests/test_api.py::test_predict_invalid_payload_returns_422 PASSED       [100%]
+
+============================== 3 passed in 2.18s ===============================
