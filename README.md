@@ -1,6 +1,7 @@
 # FastAPI ile Iris Model Servisi
 
-Bu proje, scikit-learn ile egitilmis olcekleme + KNN (StandardScaler + KNeighborsClassifier) boru hattini joblib ile kaydedip FastAPI uzerinden /health ve /predict uc noktalariyla sunan moduler bir model servisidir.
+## Problem Tanımı
+Makine öğrenmesi modelleri genellikle yalnızca geliştirme ortamlarında (örneğin Jupyter Notebook veya Google Colab) eğitilip test edilir; bu durum modellerin diğer uygulamalar tarafından kullanılmasını zorlaştırır. Bu projenin amacı, `scikit-learn` ile eğitilmiş ölçekleme + KNN (`StandardScaler` + `KNeighborsClassifier`) boru hattını `joblib` ile kaydedip FastAPI üzerinden `/health` ve `/predict` uç noktalarıyla sunarak, model eğitimini API sunumundan ayırmak ve dış sistemlerin standart JSON istekleriyle anlık tahmin alabilmesini sağlamaktır.
 
 ## Veri Kaynagi
 - Veri Seti: scikit-learn icindeki Iris veri seti (150 ornek, 4 sayisal ozellik, 3 sinif: setosa, versicolor, virginica).
@@ -27,3 +28,14 @@ Yanit (200 OK): {"predicted_class_id": 0, "predicted_class": "setosa", "probabil
 ## Degerlendirme Ciktilari
 - Metrik tablosu: outputs/metrics_table.csv (ayrinti icin outputs/metrics.json)
 - Karisiklik matrisi grafigi: outputs/confusion_matrix.png
+
+## Sınırlılıklar
+1.Veri seti kapsamı ve genelleme sınırı: Model küçük ve dengeli bir klasik veri setiyle (Iris) eğitildiği için gerçek dünyadaki gürültülü, eksik veya sınıf dengesizliği içeren verilerde aynı doğruluğu korumayabilir.
+
+2.İstek tipi ve ölçeklenebilirlik: Servis temel olarak tekil ve senkron tahmin akışına odaklandığından toplu (batch) tahmin, kuyruklama veya yüksek eşzamanlı trafik altında gecikme artışı yaşanabilir.
+
+3.Kimlik doğrulama ve erişim kontrolü: Yerel/test odaklı kurguda API anahtarı, rol tabanlı yetkilendirme veya hız sınırlama (rate limiting) katmanı bulunmadığı için doğrudan açık ağa alınmaya uygun değildir.
+
+4.Model yaşam döngüsü ve izleme: Eğitim (src/train.py) ve servis (src/main.py) ayrımı bulunsa da veri kayması (data drift) takibi, otomatik yeniden eğitim ve merkezi loglama/metrik toplama mekanizmaları yoktur.
+
+5.Ortam ve paketleme bağımlılığı: Dağıtım akışı ağırlıklı olarak Python/Colab ve requirements.txt üzerinden ilerlediği için konteynerleştirme (örneğin Docker) veya sürüm sabitlenmiş CI/CD adımları olmadan farklı makinelerde ortam farkları görülebilir.
