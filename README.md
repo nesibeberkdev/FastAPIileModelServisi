@@ -3,7 +3,7 @@
 ## Problem Tanımı
 Makine öğrenmesi modelleri genellikle yalnızca geliştirme ortamlarında (örneğin Jupyter Notebook veya Google Colab) eğitilip test edilir; bu durum modellerin diğer uygulamalar tarafından kullanılmasını zorlaştırır. Bu projenin amacı, `scikit-learn` ile eğitilmiş ölçekleme + KNN (`StandardScaler` + `KNeighborsClassifier`) boru hattını `joblib` ile kaydedip FastAPI üzerinden `/health` ve `/predict` uç noktalarıyla sunarak, model eğitimini API sunumundan ayırmak ve dış sistemlerin standart JSON istekleriyle anlık tahmin alabilmesini sağlamaktır.
 
-## Veri Kaynagi
+## Veri Kaynagi + Baglanti
 - Veri Seti: scikit-learn icindeki Iris veri seti (150 ornek, 4 sayisal ozellik, 3 sinif: setosa, versicolor, virginica).
 - Baglanti / Kaynak: https://scikit-learn.org/stable/auto_examples/datasets/plot_iris_dataset.html
 
